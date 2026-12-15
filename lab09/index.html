@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 09: XML</title>
+
+    <!-- CSS -->
+    <style>
+        body {
+            background-color: #DEF0D8;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 8px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #84BC99
+    }
+
+        th {
+            background-color: #D88383;
+            color: white;
+        }
+
+        .button {
+            position: relative;
+            text-align: center;
+            padding: 20px;
+            border: 4px solid #7EAB9C;
+            background: #E2CCD2;
+            color: #68382D;
+            outline: none;
+            border-radius: 30px;
+            font-size: 20px;
+            height: auto;
+
+        }
+
+        .button:hover {
+            color: black;
+            background: #E8B75F;
+        }
+    </style>
+
+    <!--JavaScript-->
+    <script>
+        function loadXMLDoc() {
+            if (document.getElementById("id").innerHTML !== "") {
+                document.getElementById("id").innerHTML = "";
+                document.querySelector(".button").textContent = "Get Employee Details";
+            } else {
+                document.querySelector(".button").textContent = "Close Employee Details";
+            let xmlhttp = new XMLHttpRequest();
+            xmlhttp.onreadystatechange = function () {
+
+                // Request finished and response 
+                // is ready and Status is "OK"
+                if (this.readyState == 4 && this.status == 200) {
+                    empDetails(this);
+                }
+            };
+
+            // employee.xml is the external xml file
+            xmlhttp.open("GET", "employee.xml", true);
+            xmlhttp.send();
+        }
+    }
+        function empDetails(xml) {
+            let i;
+            let xmlDoc = xml.responseXML;
+            let table =
+                `<tr><th>Employee ID</th>
+                    <th>First Name</th><th>Last Name</th>
+                    <th>Title</th><th>Division</th>
+                    <th>Building</th><th>Room</th>
+                </tr>`;
+            let x = xmlDoc.getElementsByTagName("employee");
+
+            // Start to fetch the data by using TagName 
+            for (i = 0; i < x.length; i++) {
+                table += "<tr><td>" +
+                    x[i].getElementsByTagName("employeeid")[0]
+                        .childNodes[0].nodeValue + "</td><td>" +
+                    x[i].getElementsByTagName("firstname")[0]
+                        .childNodes[0].nodeValue + "</td><td>" +
+                    x[i].getElementsByTagName("lastname")[0]
+                        .childNodes[0].nodeValue + "</td><td>" +
+                    x[i].getElementsByTagName("title")[0]
+                        .childNodes[0].nodeValue + "</td><td>" +
+                    x[i].getElementsByTagName("division")[0]
+                        .childNodes[0].nodeValue + "</td><td>" +
+                    x[i].getElementsByTagName("building")[0]
+                        .childNodes[0].nodeValue + "</td><td>" +
+                    x[i].getElementsByTagName("room")[0]
+                        .childNodes[0].nodeValue + "</td></tr>";
+            }
+
+            // Print the xml data in table form
+            document.getElementById("id").innerHTML = table;
+        }
+    </script>
+</head>
+<body>
+    <main style="text-align: center;">
+        <img src="cosmic.JPG" alt="Artwork of Red Velvet by @emilyamiao" style="border-radius: 30px; height: 400px;">
+        <br><br>
+        <button type="button" class="button" onclick="loadXMLDoc()">Get Employee Details</button>
+    </main>
+    <br><br>
+    <table id="id"></table>
+</body>
+</html>
