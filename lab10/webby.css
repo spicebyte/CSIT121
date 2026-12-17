@@ -1,0 +1,94 @@
+body {
+    background-image: url("greenplaid.jpg");
+    background-size: cover;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#container, header, #nav, #aside, main, footer {
+    border: black 2px solid;
+    padding: 10px;
+}
+
+#container {
+    margin-top: 70px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 800px;
+    background-color: #D8DFD9;
+}
+
+#content {
+    display: flex;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+#nav, #aside {
+    width: 250px;
+    background-color: #8DA08F;
+}
+
+#nav {
+    margin-right: 10px;
+}
+
+.sidebar a {
+  display: block;
+  color: black;
+  padding: 10px;
+  text-decoration: none;
+}
+
+.sidebar a.active {
+  background-color: #434F44;
+  color: white;
+}
+
+.sidebar a:hover:not(.active) {
+  background-color: #1D222D;
+  color: white;
+}
+
+#aside {
+    margin-left: 10px;
+}
+
+main {
+    width: 100%;
+}
+
+.title {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.big {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.regular {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+@media only screen and (max-width: 700px) {
+    #content {
+        flex-wrap: wrap;
+        flex-direction: column;
+        margin: 0;
+    }
+
+    #nav, #aside, main {
+        width: 100%;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        justify-content: center;
+    }
+    .sidebar a {float: left;}
+}

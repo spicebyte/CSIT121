@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How is it used?</title>
+    <link rel="stylesheet" href="webby.css">
+</head>
+<body>
+    <div id="container">
+        <header class="title" style="text-align: center;">ActivityPub</header>
+        <div id="content">
+           <div id="nav" class="sidebar">
+                <a href="lastlab.html">Home</a>
+                <a href="what.html">What is ActivityPub?</a>
+                <a href="why.html">Why is it Important?</a>
+                <a class="active" href="how.html">How is it used?</a>
+                <a href="sources.html">References</a>
+           </div>
+           <main>
+            <p class="big">
+                How does ActivityPub work?
+            </p>
+            <p>
+                ActivityPub is separated into two main components:
+                a client-to-server API (Application Programming Interface)
+                for posting, editing, and deleting content, and a
+                server-to-server API for delivering notifications across
+                different domains. ActivityPub represents its users as <i>"actors"</i>
+                and their content as <i>"objects"</i>. Every actor has an inbox and an
+                outbox. These two components are the core parts of content creation
+                and engagement within ActivityPub's functionality.
+            </p>
+            <p class="regular">
+                Client-to-Server:
+            </p>
+            <p>
+                The client-to-server API is used for content management. Users can read
+                and post onto their feed from a phone, tablet, or computer. When a user
+                makes a post, it is sent to their outbox. The server then collects the
+                request and delivers it to the rest of the network. If a follower engages 
+                with the post, their engagement is sent to the original user's inbox. This
+                allows for real-time notifications and communication between users on the server.
+            </p>
+            <p class="regular">
+                Server-to-Server:
+            </p>
+            <p>
+                The server-to-server API is used for delivering notifications across
+                different platforms. When a someone on WordPress engages with a post from
+                Mastodon, the host server from WordPress connects to the inbox of the recipient
+                on Mastodon. Verfication happens, and the WordPress user is able to like, share,
+                and comment on the post. It is through the server-to-server API that truly makes
+                ActivityPub a connected and interoperable protocol for the modern web.
+           </main>
+           <div id="aside">
+                <p class="big">
+                    Notes:
+                </p>
+                <p>
+                    Making a post takes no more than a few clicks, but what is really happening?
+                    Beneath the surface, there are HTTP requests transfering data between servers!
+                    In ActivityPub, the user POSTs and the server GETs. The server then POSTs and
+                    the user GETs. A technical game of telephone!
+                </p>
+           </div>
+        </div>
+        <footer style="text-align: center;">CSIT 121 © spicebyte</footer>
+    </div>
+</body>
+</html>
