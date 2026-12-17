@@ -1,0 +1,110 @@
+body {
+    background-image: url("images/grim.jpg");
+    background-size: 2500px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#container, header, #nav, #aside, main, footer {
+    border: black 2px solid;
+    padding: 10px;
+}
+
+#container {
+    margin-top: 70px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1000px;
+    background-color: #D8DFD9;
+}
+
+#content {
+    display: flex;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+#nav, #aside {
+    width: 250px;
+    background-color: #8DA08F;
+}
+
+#nav {
+    margin-right: 10px;
+}
+
+.sidebar a {
+  display: block;
+  color: black;
+  padding: 10px;
+  text-decoration: none;
+}
+
+.sidebar a.active {
+  background-color: #434F44;
+  color: white;
+}
+
+.sidebar a:hover:not(.active) {
+  background-color: #1D222D;
+  color: white;
+}
+
+#aside {
+    margin-left: 10px;
+}
+
+main {
+    width: 100%;
+}
+
+table, th, td {
+  border: 2px dotted white;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+}
+
+a {
+    color: #6B372B;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.box {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.reflection {
+    flex: 1;
+    background: white;
+    padding: 10px;
+    border: 3px solid white;
+    border-radius: 15px;
+}
+
+@media only screen and (max-width: 700px) {
+    #content, .box, .reflection {
+        flex-wrap: wrap;
+        flex-direction: column;
+        margin: 0;
+    }
+
+    #nav, #aside, main {
+        width: 100%;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        justify-content: center;
+    }
+    .sidebar a {float: left;}
+}
